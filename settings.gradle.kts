@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "RetailBankingAssessment"
+include(":app")
