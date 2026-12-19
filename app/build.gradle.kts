@@ -12,6 +12,7 @@ android {
         applicationId = "com.amanjham.retailbanking"
         versionCode = 1
         versionName = "1.0.0"
+        testInstrumentationRunner = "com.amanjham.retailbanking.HiltTestRunner"
     }
 
     buildTypes {
@@ -64,6 +65,16 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.biometric)
+
+    androidTestImplementation(project(":core:testing"))
+    androidTestImplementation(platform(libs.compose.bom))
+    androidTestImplementation(libs.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.runner)
+    // 3.7+ works on Android 16, where older Espresso crashes looking up InputManager.
+    androidTestImplementation(libs.androidx.test.espresso.core)
+    androidTestImplementation(libs.hilt.android.testing)
+    kspAndroidTest(libs.hilt.compiler)
 
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
