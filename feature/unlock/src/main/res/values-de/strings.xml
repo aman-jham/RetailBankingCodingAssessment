@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unlock_title">Willkommen zurück</string>
+    <string name="unlock_subtitle">Entsperren Sie die App, um zu Ihren Konten zu gelangen.</string>
+    <string name="unlock_button">Mit Biometrie entsperren</string>
+    <string name="unlock_use_password">Stattdessen mit Passwort anmelden</string>
+    <string name="unlock_failed">Ihre gespeicherte Anmeldung ist abgelaufen. Bitte melden Sie sich erneut an.</string>
+</resources>
