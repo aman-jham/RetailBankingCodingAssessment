@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to your account</string>
+    <string name="login_username">Username</string>
+    <string name="login_password">Password</string>
+    <string name="login_show_password">Show password</string>
+    <string name="login_hide_password">Hide password</string>
+    <string name="login_button">Log in</string>
+    <string name="login_error_username_required">Enter your username</string>
+    <string name="login_error_password_required">Enter your password</string>
+    <plurals name="login_error_invalid_credentials">
+        <item quantity="one">Incorrect username or password. %d attempt left.</item>
+        <item quantity="other">Incorrect username or password. %d attempts left.</item>
+    </plurals>
+    <plurals name="login_error_locked_out">
+        <item quantity="one">Too many failed attempts. Try again in %d second.</item>
+        <item quantity="other">Too many failed attempts. Try again in %d seconds.</item>
+    </plurals>
+    <string name="login_session_expired">You were logged out after 5 minutes of inactivity.</string>
+    <string name="login_demo_hint">Demo login: testuser / Password123</string>
+    <string name="otp_title">Verify it\'s you</string>
+    <string name="otp_subtitle">Enter the 6-digit code sent to your registered device.</string>
+    <string name="otp_code">Verification code</string>
+    <string name="otp_verify">Verify</string>
+    <string name="otp_back_to_login">Back to login</string>
+    <plurals name="otp_error_invalid">
+        <item quantity="one">Incorrect code. %d attempt left.</item>
+        <item quantity="other">Incorrect code. %d attempts left.</item>
+    </plurals>
+    <string name="otp_error_restart">Too many incorrect codes. Please log in again.</string>
+    <string name="otp_demo_hint">Demo code: 123456</string>
+</resources>
