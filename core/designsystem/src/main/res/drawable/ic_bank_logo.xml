@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dummy bank logo: a bank building with a gold coin in the roof.
+     Scaled to stay inside the circular safe zone used by launcher and splash masks. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="56"
+        android:scaleX="0.75"
+        android:scaleY="0.75">
+    <!-- Roof -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28 L82,43 L82,47 L26,47 L26,43 Z" />
+    <!-- Coin in the roof -->
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M54,36.5 m-4,0 a4,4 0,1 1,8 0 a4,4 0,1 1,-8 0" />
+    <!-- Columns -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,51 L37,51 L37,71 L31,71 Z M44,51 L50,51 L50,71 L44,71 Z M58,51 L64,51 L64,71 L58,71 Z M71,51 L77,51 L77,71 L71,71 Z" />
+    <!-- Base steps -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,74 L80,74 L80,78 L28,78 Z M25,80 L83,80 L83,84 L25,84 Z" />
+    </group>
+</vector>
