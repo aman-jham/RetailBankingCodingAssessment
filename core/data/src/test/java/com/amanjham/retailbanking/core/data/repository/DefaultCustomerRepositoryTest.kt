@@ -3,8 +3,10 @@ package com.amanjham.retailbanking.core.data.repository
 import com.amanjham.retailbanking.core.model.DataError
 import com.amanjham.retailbanking.core.model.DataResult
 import com.amanjham.retailbanking.core.network.UsersApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -100,6 +102,21 @@ class DefaultCustomerRepositoryTest {
         repository.clear()
         repository.getCustomer()
 
+        assertEquals(2, server.requestCount)
+    }
+
+    @Test
+    fun `clear during a request discards its result`() = testScope.runTest {
+        server.enqueue(MockResponse().setBody(USERS_JSON).setBodyDelay(200, TimeUnit.MILLISECONDS))
+        server.enqueue(MockResponse().setBody(USERS_JSON))
+
+        val inFlight = async { repository.getCustomer() }
+        runCurrent()
+        repository.clear()
+
+        assertTrue(inFlight.await() is DataResult.Failure)
+        // Nothing was cached, so the next call goes to the server again.
+        repository.getCustomer()
         assertEquals(2, server.requestCount)
     }
 
