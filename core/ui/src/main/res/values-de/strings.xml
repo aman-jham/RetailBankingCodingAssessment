@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_network">Keine Internetverbindung. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.</string>
+    <string name="error_server">Unser Dienst ist vorübergehend nicht verfügbar (Fehler %d). Bitte versuchen Sie es erneut.</string>
+    <string name="error_no_data">Ihre Daten wurden nicht gefunden. Bitte versuchen Sie es erneut.</string>
+    <string name="error_unknown">Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.</string>
+    <string name="account_type_current">Girokonto</string>
+    <string name="account_type_savings">Sparkonto</string>
+    <string name="account_type_credit_card">Kreditkarte</string>
+    <string name="biometric_prompt_title">Retail Bank entsperren</string>
+    <string name="biometric_prompt_subtitle">Bestätigen Sie Ihre Identität</string>
+    <string name="biometric_prompt_enable_title">Biometrisches Entsperren aktivieren</string>
+    <string name="biometric_prompt_cancel">Abbrechen</string>
+</resources>

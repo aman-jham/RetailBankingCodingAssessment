@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="payments_title">Payments</string>
+    <string name="payments_placeholder">Send money, pay bills and manage payees. Coming soon.</string>
+</resources>
