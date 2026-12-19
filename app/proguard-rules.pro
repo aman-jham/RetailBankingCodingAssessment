@@ -10,3 +10,15 @@
 -keepattributes Signature, Exceptions
 -keep,allowobfuscation,allowshrinking interface retrofit2.Call
 -keep,allowobfuscation,allowshrinking class kotlin.coroutines.Continuation
+
+# Crash reports: keep line numbers so stack traces can be decoded with mapping.txt,
+# but hide the original file names.
+-keepattributes SourceFile, LineNumberTable
+-renamesourcefileattribute SourceFile
+
+# Release builds write nothing to logcat below warning level, from the app or its libraries.
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+}
