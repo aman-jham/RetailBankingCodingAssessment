@@ -50,7 +50,16 @@ class SessionManager @Inject constructor(
     val canUnlockWithBiometrics: Boolean
         get() = biometricSettings.isEnabled && vault.hasToken()
 
+    /** Starts a session after a full login (password and one-time code). */
     fun start(tokens: AuthTokens) {
+        // A saved session belongs to whoever turned biometric unlock on. If anyone else logs
+        // in, it is forgotten, so it can never be resumed on top of a different user's login.
+        val hasSavedSession = biometricSettings.isEnabled || vault.hasToken()
+        if (hasSavedSession && biometricSettings.ownerId != tokens.subject) disableBiometric()
+        begin(tokens)
+    }
+
+    private fun begin(tokens: AuthTokens) {
         this.tokens = tokens
         lastActivityMillis = clock.nowMillis()
         _state.value = SessionState.SignedIn
@@ -63,14 +72,16 @@ class SessionManager @Inject constructor(
 
     /** Step 2: the prompt succeeded; save the refresh token with the unlocked cipher. */
     fun enableBiometric(authenticatedCipher: Cipher): Boolean {
-        val refreshToken = tokens?.refreshToken ?: return false
-        val saved = vault.save(refreshToken, authenticatedCipher)
+        val current = tokens ?: return false
+        val saved = vault.save(current.refreshToken, authenticatedCipher)
+        if (saved) biometricSettings.ownerId = current.subject
         setBiometricFlag(saved)
         return saved
     }
 
     fun disableBiometric() {
         vault.clear()
+        biometricSettings.ownerId = null
         setBiometricFlag(false)
     }
 
@@ -85,7 +96,7 @@ class SessionManager @Inject constructor(
             disableBiometric()
             return false
         }
-        start(newTokens)
+        begin(newTokens)
         return true
     }
 

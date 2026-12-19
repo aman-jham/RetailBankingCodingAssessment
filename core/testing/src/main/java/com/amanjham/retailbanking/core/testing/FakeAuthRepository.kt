@@ -6,7 +6,7 @@ import com.amanjham.retailbanking.core.domain.auth.OtpResult
 import com.amanjham.retailbanking.core.domain.repository.AuthRepository
 import kotlinx.coroutines.CompletableDeferred
 
-val TEST_TOKENS = AuthTokens("access", "refresh", expiresAtMillis = Long.MAX_VALUE)
+val TEST_TOKENS = AuthTokens("access", "refresh", expiresAtMillis = Long.MAX_VALUE, subject = "user-1")
 
 /** [AuthRepository] that returns whatever the test sets, and records what it was asked. */
 class FakeAuthRepository : AuthRepository {

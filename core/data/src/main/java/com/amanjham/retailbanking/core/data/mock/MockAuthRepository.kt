@@ -81,6 +81,8 @@ class MockAuthRepository @Inject constructor(
         accessToken = "mock-access-${UUID.randomUUID()}",
         refreshToken = "$REFRESH_PREFIX${UUID.randomUUID()}",
         expiresAtMillis = clock.nowMillis() + ACCESS_TOKEN_LIFETIME_MS,
+        // Only the demo user can log in, so every token belongs to them.
+        subject = DEMO_USERNAME,
     )
 
     private fun secondsUntil(untilMillis: Long, now: Long) = ((untilMillis - now) + 999) / 1000
