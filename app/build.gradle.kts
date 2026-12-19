@@ -36,6 +36,26 @@ android {
         }
     }
 
+    // One dimension, the backend the app talks to. With the two build types this gives
+    // devDebug, devRelease, prodDebug and prodRelease.
+    flavorDimensions += "environment"
+    productFlavors {
+        create("dev") {
+            dimension = "environment"
+            // Installs next to the production app and is easy to tell apart.
+            applicationIdSuffix = ".dev"
+            versionNameSuffix = "-dev"
+            resValue("string", "app_name", "Retail Bank Dev")
+            buildConfigField("String", "API_BASE_URL", "\"https://jsonplaceholder.typicode.com/\"")
+        }
+        create("prod") {
+            dimension = "environment"
+            resValue("string", "app_name", "Retail Bank")
+            // The demo has a single backend; a real app would point this at production.
+            buildConfigField("String", "API_BASE_URL", "\"https://jsonplaceholder.typicode.com/\"")
+        }
+    }
+
     buildTypes {
         release {
             if (hasReleaseKeystore) signingConfig = signingConfigs.getByName("release")
@@ -67,6 +87,7 @@ dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:domain"))
     implementation(project(":core:data"))
+    implementation(project(":core:network"))
     implementation(project(":core:security"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:ui"))
