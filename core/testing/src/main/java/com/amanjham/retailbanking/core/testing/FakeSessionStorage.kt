@@ -34,7 +34,10 @@ class FakeBiometricVault : BiometricTokenVault {
     fun authenticatedCipher(): Cipher = cipher
 }
 
-class FakeBiometricSettings(override var isEnabled: Boolean = false) : BiometricSettings
+class FakeBiometricSettings(
+    override var isEnabled: Boolean = false,
+    override var ownerId: String? = null,
+) : BiometricSettings
 
 /** A [SessionManager] wired with fakes, for tests that only need a working session. */
 fun testSessionManager(
