@@ -18,3 +18,5 @@ dependencyResolutionManagement {
 rootProject.name = "RetailBankingAssessment"
 include(":app")
 include(":core:model")
+include(":core:domain")
+include(":core:testing")
