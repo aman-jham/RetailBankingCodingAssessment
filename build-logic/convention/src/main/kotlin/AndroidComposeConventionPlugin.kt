@@ -23,6 +23,8 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
             add("debugImplementation", libs.lib("compose.ui.test.manifest"))
             add("testImplementation", bom)
             add("testImplementation", libs.lib("compose.ui.test.junit4"))
+            // Compose UI tests also run for the release variant, which has no debug dependencies.
+            add("testImplementation", libs.lib("compose.ui.test.manifest"))
             add("testImplementation", libs.lib("robolectric"))
             add("testImplementation", libs.lib("androidx.test.junit"))
         }

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_title">Willkommen zurück</string>
+    <string name="login_subtitle">Melden Sie sich bei Ihrem Konto an</string>
+    <string name="login_username">Benutzername</string>
+    <string name="login_password">Passwort</string>
+    <string name="login_show_password">Passwort anzeigen</string>
+    <string name="login_hide_password">Passwort verbergen</string>
+    <string name="login_button">Anmelden</string>
+    <string name="login_error_username_required">Bitte geben Sie Ihren Benutzernamen ein</string>
+    <string name="login_error_password_required">Bitte geben Sie Ihr Passwort ein</string>
+    <plurals name="login_error_invalid_credentials">
+        <item quantity="one">Benutzername oder Passwort falsch. Noch %d Versuch.</item>
+        <item quantity="other">Benutzername oder Passwort falsch. Noch %d Versuche.</item>
+    </plurals>
+    <plurals name="login_error_locked_out">
+        <item quantity="one">Zu viele Fehlversuche. Bitte versuchen Sie es in %d Sekunde erneut.</item>
+        <item quantity="other">Zu viele Fehlversuche. Bitte versuchen Sie es in %d Sekunden erneut.</item>
+    </plurals>
+    <string name="login_session_expired">Sie wurden nach 5 Minuten Inaktivität abgemeldet.</string>
+    <string name="login_demo_hint">Demo-Zugang: testuser / Password123</string>
+    <string name="otp_title">Bestätigen Sie Ihre Identität</string>
+    <string name="otp_subtitle">Geben Sie den 6-stelligen Code ein, der an Ihr registriertes Gerät gesendet wurde.</string>
+    <string name="otp_code">Bestätigungscode</string>
+    <string name="otp_verify">Bestätigen</string>
+    <string name="otp_back_to_login">Zurück zur Anmeldung</string>
+    <plurals name="otp_error_invalid">
+        <item quantity="one">Falscher Code. Noch %d Versuch.</item>
+        <item quantity="other">Falscher Code. Noch %d Versuche.</item>
+    </plurals>
+    <string name="otp_error_restart">Zu viele falsche Codes. Bitte melden Sie sich erneut an.</string>
+    <string name="otp_demo_hint">Demo-Code: 123456</string>
+</resources>
