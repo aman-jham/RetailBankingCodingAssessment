@@ -8,6 +8,8 @@ data class AuthTokens(
     val accessToken: String,
     val refreshToken: String,
     val expiresAtMillis: Long,
+    /** Stable id of the user the tokens belong to (the `sub` claim in OpenID Connect). */
+    val subject: String,
 )
 
 sealed interface LoginResult {

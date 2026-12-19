@@ -71,6 +71,7 @@ class MockAuthRepositoryTest {
         assertTrue(tokens.accessToken.isNotBlank())
         assertTrue(tokens.refreshToken.isNotBlank())
         assertTrue(tokens.expiresAtMillis > clock.now)
+        assertEquals(DEMO_USERNAME, tokens.subject)
     }
 
     @Test

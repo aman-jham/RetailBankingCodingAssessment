@@ -181,6 +181,55 @@ class SessionManagerTest {
     }
 
     @Test
+    fun `the same user logging in again keeps the saved session`() {
+        session.start(TEST_TOKENS)
+        session.enableBiometric(vault.authenticatedCipher())
+        session.onAppClosed()
+
+        session.start(TEST_TOKENS.copy(accessToken = "another-access"))
+
+        assertEquals(TEST_TOKENS.refreshToken, vault.token)
+        assertTrue(session.canUnlockWithBiometrics)
+    }
+
+    @Test
+    fun `a different user logging in forgets the previous user's saved session`() {
+        session.start(TEST_TOKENS)
+        session.enableBiometric(vault.authenticatedCipher())
+        session.onAppClosed()
+
+        session.start(TEST_TOKENS.copy(subject = "someone-else"))
+
+        assertNull(vault.token)
+        assertNull(biometrics.ownerId)
+        assertFalse(session.canUnlockWithBiometrics)
+        assertFalse(session.biometricEnabled.value)
+        assertTrue(session.isSignedIn)
+    }
+
+    @Test
+    fun `a saved session with no known owner is forgotten on login`() {
+        biometrics.isEnabled = true
+        vault.token = "saved"
+
+        session.start(TEST_TOKENS)
+
+        assertNull(vault.token)
+        assertFalse(session.canUnlockWithBiometrics)
+    }
+
+    @Test
+    fun `logout forgets who owned the saved session`() {
+        session.start(TEST_TOKENS)
+        session.enableBiometric(vault.authenticatedCipher())
+        assertEquals(TEST_TOKENS.subject, biometrics.ownerId)
+
+        session.logout()
+
+        assertNull(biometrics.ownerId)
+    }
+
+    @Test
     fun `unlock reads the token with the authenticated cipher and signs in`() = runTest {
         biometrics.isEnabled = true
         vault.token = "saved"
