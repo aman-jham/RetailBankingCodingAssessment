@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_welcome">Welcome back, %s</string>
+    <string name="home_your_details">Your details</string>
+    <string name="home_name">Name</string>
+    <string name="home_username">Username</string>
+    <string name="home_email">Email</string>
+    <string name="home_accounts">Your accounts</string>
+    <string name="home_available_balance">Available balance</string>
+    <string name="home_refresh_failed">Couldn\'t refresh. Showing your last details.</string>
+    <string name="account_a11y_summary">%1$s ending %2$s, available balance %3$s</string>
+    <string name="account_details_title">Account details</string>
+    <string name="account_details_number">Account number</string>
+    <string name="account_details_type">Account type</string>
+    <string name="account_details_currency">Currency</string>
+    <string name="account_details_transactions">Recent transactions will appear here.</string>
+    <string name="account_details_not_found">This account could not be found.</string>
+</resources>
