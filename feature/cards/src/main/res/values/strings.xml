@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cards_title">Cards</string>
+    <string name="cards_placeholder">Freeze cards, view PINs and set spending limits. Coming soon.</string>
+</resources>
