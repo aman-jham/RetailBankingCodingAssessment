@@ -93,13 +93,16 @@ class SessionManager @Inject constructor(
 
     /** Call on every user interaction to keep the session alive. */
     fun onUserActivity() {
-        if (isSignedIn) lastActivityMillis = clock.nowMillis()
+        // Checked first, so a tap after the timeout locks the session instead of reviving it.
+        if (isSignedIn && !checkTimeout()) lastActivityMillis = clock.nowMillis()
     }
 
     /** Locks the session if the user has been inactive too long. Returns true if it expired. */
     fun checkTimeout(): Boolean {
         if (!isSignedIn) return false
-        val expired = clock.nowMillis() - lastActivityMillis >= INACTIVITY_TIMEOUT_MS
+        val idleMillis = clock.nowMillis() - lastActivityMillis
+        // A negative value means the clock went backwards: expire rather than trust it.
+        val expired = idleMillis < 0 || idleMillis >= INACTIVITY_TIMEOUT_MS
         if (expired) end(SignOutReason.INACTIVITY_TIMEOUT)
         return expired
     }

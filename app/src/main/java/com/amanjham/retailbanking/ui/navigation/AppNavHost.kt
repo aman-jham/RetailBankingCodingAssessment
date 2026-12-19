@@ -2,9 +2,11 @@ package com.amanjham.retailbanking.ui.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.amanjham.retailbanking.core.domain.session.SessionState
 import com.amanjham.retailbanking.core.domain.session.SignOutReason
@@ -34,10 +36,12 @@ fun AppNavHost(
         }
     }
 
-    // Leaving the signed-in area is driven by the session, not by individual screens:
-    // logout and inactivity timeout both end up here.
-    LaunchedEffect(sessionState) {
-        val inMain = navController.currentDestination?.hasRoute(MainRoute::class) == true
+    // The signed-in area is guarded by the session, not by individual screens: logout and
+    // inactivity timeout both end up here. Checked on every navigation as well as on every
+    // session change, so Main can't be reached or kept without an active session.
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    LaunchedEffect(sessionState, backStackEntry) {
+        val inMain = backStackEntry?.destination?.hasRoute(MainRoute::class) == true
         if (sessionState is SessionState.SignedOut && inMain) {
             val expired = sessionState.reason == SignOutReason.INACTIVITY_TIMEOUT
             val target: Any = if (canUnlockWithBiometrics()) UnlockDestination else LoginDestination(sessionExpired = expired)
@@ -59,6 +63,9 @@ fun AppNavHost(
             },
         )
         loginFlow(navController, showDemoHint = showDemoHints, onLoggedIn = goToMain)
-        composable<MainRoute> { MainScreen() }
+        composable<MainRoute> {
+            // Nothing from the signed-in area is drawn while the redirect above is in flight.
+            if (sessionState is SessionState.SignedIn) MainScreen()
+        }
     }
 }

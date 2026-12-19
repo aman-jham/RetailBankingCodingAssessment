@@ -79,6 +79,26 @@ class SessionManagerTest {
     }
 
     @Test
+    fun `activity after the timeout locks the session instead of reviving it`() {
+        session.start(TEST_TOKENS)
+        clock.advanceBy(INACTIVITY_TIMEOUT_MS)
+
+        session.onUserActivity()
+
+        assertEquals(SessionState.SignedOut(SignOutReason.INACTIVITY_TIMEOUT), session.state.value)
+    }
+
+    @Test
+    fun `session expires if the clock goes backwards`() {
+        session.start(TEST_TOKENS)
+
+        clock.advanceBy(-1)
+
+        assertTrue(session.checkTimeout())
+        assertFalse(session.isSignedIn)
+    }
+
+    @Test
     fun `timeout check does nothing when signed out`() {
         clock.advanceBy(INACTIVITY_TIMEOUT_MS * 2)
 
