@@ -342,6 +342,25 @@ would add.
 
 ---
 
+## Branching and releases
+
+```
+feature/*  fix/*  docs/*  ──PR──▶  bundle/<version>  ──PR──▶  prerelease  ──PR──▶  main
+                                                               tag v<version>-rc.N   tag v<version>
+```
+
+- Each piece of work lives on its own branch and has its own pull request into the
+  bundle branch for the version it ships in (for example `bundle/1.0.0`). The pull requests
+  are small and merged in order, so each one shows a single step.
+- When a bundle is complete it is merged into `prerelease` and tagged as a release
+  candidate (`v1.0.0-rc.1`). This is the build that would go to testers.
+- When the release candidate is accepted, `prerelease` is merged into `main` and tagged
+  with the version (`v1.0.0`). `main` only ever holds released code.
+- Pull requests are merged with merge commits, not squashed, so the history of every
+  branch is kept.
+
+---
+
 ## Known limitations
 
 - **Mock data.** Login, one-time code and accounts are local mocks. JSONPlaceholder has no
