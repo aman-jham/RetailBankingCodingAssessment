@@ -7,9 +7,9 @@ German localisation.
 It is a demo, not a production banking app. Login and account data are mocked; customer
 details come from the public [JSONPlaceholder Users API](https://jsonplaceholder.typicode.com/users).
 
-| Login | One-time code | Home | Account details |
-|---|---|---|---|
-| ![Login](docs/screenshots/01_login.png) | ![OTP](docs/screenshots/02_otp.png) | ![Home](docs/screenshots/03_home.png) | ![Account](docs/screenshots/04_account.png) |
+| Splash | Login | One-time code | Home | Account details |
+|---|---|---|---|---|
+| ![Splash](docs/screenshots/00_splash.png) | ![Login](docs/screenshots/01_login.png) | ![OTP](docs/screenshots/02_otp.png) | ![Home](docs/screenshots/03_home.png) | ![Account](docs/screenshots/04_account.png) |
 
 | Payments (placeholder) | Cards (placeholder) | Profile | Dark mode | German |
 |---|---|---|---|---|
