@@ -15,7 +15,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "RetailBankingAssessment"
+rootProject.name = "RetailBankingCodingAssessment"
 include(":app")
 include(":core:model")
 include(":core:domain")
