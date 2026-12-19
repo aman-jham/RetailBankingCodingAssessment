@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_phone">Phone</string>
+    <string name="profile_city">City</string>
+    <string name="profile_logout">Log out</string>
+    <string name="profile_biometric_title">Unlock with biometrics</string>
+    <string name="profile_biometric_summary">Use your fingerprint or face instead of your password and code.</string>
+    <string name="profile_biometric_unavailable">Set up a fingerprint or face unlock in your device settings to use this.</string>
+    <string name="profile_username">Username</string>
+    <string name="profile_email">Email</string>
+</resources>
