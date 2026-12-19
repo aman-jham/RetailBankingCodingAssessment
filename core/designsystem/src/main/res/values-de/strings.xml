@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bank_logo_description">Logo der Retail Bank</string>
+    <string name="loading">Wird geladen</string>
+    <string name="retry">Erneut versuchen</string>
+    <string name="navigate_back">Zurück</string>
+</resources>
