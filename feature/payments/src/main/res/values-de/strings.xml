@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="payments_title">Zahlungen</string>
+    <string name="payments_placeholder">Geld senden, Rechnungen bezahlen und Empfänger verwalten. Demnächst verfügbar.</string>
+</resources>
