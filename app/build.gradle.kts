@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.retailbanking.android.compose)
     alias(libs.plugins.retailbanking.hilt)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.baselineprofile)
 }
 
 // Release signing details live in keystore.properties, which is never committed.
@@ -83,6 +84,13 @@ android {
     }
 }
 
+baselineProfile {
+    // Generate on demand (./gradlew :app:generateBaselineProfile), not on every release build.
+    automaticGenerationDuringBuild = false
+    // One profile for every flavour: dev and prod run the same code.
+    mergeIntoMain = true
+}
+
 dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:domain"))
@@ -108,6 +116,8 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.biometric)
+    implementation(libs.profileinstaller)
+    baselineProfile(project(":baselineprofile"))
 
     androidTestImplementation(project(":core:testing"))
     androidTestImplementation(platform(libs.compose.bom))
