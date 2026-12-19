@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cards_title">Karten</string>
+    <string name="cards_placeholder">Karten sperren, PIN anzeigen und Ausgabelimits festlegen. Demnächst verfügbar.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Bottom navigation -->
+    <string name="tab_home">Home</string>
+    <string name="tab_payments">Payments</string>
+    <string name="tab_cards">Cards</string>
+    <string name="tab_profile">Profile</string>
+</resources>

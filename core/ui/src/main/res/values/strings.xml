@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="error_network">No internet connection. Check your connection and try again.</string>
+    <string name="error_server">Our service is temporarily unavailable (error %d). Please try again.</string>
+    <string name="error_no_data">We couldn\'t find your details. Please try again.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
+    <string name="account_type_current">Current Account</string>
+    <string name="account_type_savings">Savings Account</string>
+    <string name="account_type_credit_card">Credit Card</string>
+    <string name="biometric_prompt_title">Unlock Retail Bank</string>
+    <string name="biometric_prompt_subtitle">Confirm it\'s you</string>
+    <string name="biometric_prompt_enable_title">Turn on biometric unlock</string>
+    <string name="biometric_prompt_cancel">Cancel</string>
+</resources>
