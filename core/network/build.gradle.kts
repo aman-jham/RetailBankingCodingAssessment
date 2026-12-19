@@ -6,9 +6,6 @@ plugins {
 
 android {
     namespace = "com.amanjham.retailbanking.core.network"
-    defaultConfig {
-        buildConfigField("String", "USERS_API_BASE_URL", "\"https://jsonplaceholder.typicode.com/\"")
-    }
     buildFeatures {
         buildConfig = true
     }
