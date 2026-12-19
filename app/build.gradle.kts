@@ -1,9 +1,19 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.retailbanking.android.application)
     alias(libs.plugins.retailbanking.android.compose)
     alias(libs.plugins.retailbanking.hilt)
     alias(libs.plugins.kotlin.serialization)
 }
+
+// Release signing details live in keystore.properties, which is never committed.
+// Without that file the release build still works and is simply left unsigned.
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) file.inputStream().use(::load)
+}
+val hasReleaseKeystore = keystoreProperties.isNotEmpty()
 
 android {
     namespace = "com.amanjham.retailbanking"
@@ -15,8 +25,20 @@ android {
         testInstrumentationRunner = "com.amanjham.retailbanking.HiltTestRunner"
     }
 
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (hasReleaseKeystore) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
